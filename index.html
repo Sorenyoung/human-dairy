@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人类日记 - 记录人类文明</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img src="logo.svg" alt="人类日记Logo" width="32" height="32">
+                    </div>
+                    <div>
+                        <h1>人类日记</h1>
+                        <p class="tagline">记录人类文明，传承美好记忆</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">首页</a></li>
+                        <li><a href="#memories" class="nav-link">记忆库</a></li>
+                        <li><a href="#community" class="nav-link">社区</a></li>
+                        <li><a href="#photos" class="nav-link">照片墙</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-login" id="loginBtn">登录</button>
+                    <button class="btn btn-register" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section id="home" class="section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h2 class="hero-title">记录人类文明的每一个美好瞬间</h2>
+                        <p class="hero-subtitle">在这里，每一份美好的记忆都将被永久保存，直到人类文明的尽头</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="totalMemories">0</span>
+                                <span class="stat-label">条记忆</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="totalUsers">0</span>
+                                <span class="stat-label">位记录者</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="totalPhotos">0</span>
+                                <span class="stat-label">张照片</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" id="startRecording">开始记录</button>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="container">
+                        <h3 class="section-title">为什么选择人类日记</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">🌟</div>
+                                <h4 class="feature-title">AI智能审核</h4>
+                                <p class="feature-desc">通过AI审核的美好记忆将被永久记录，确保每一份记忆都充满正能量</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🔒</div>
+                                <h4 class="feature-title">永久保存</h4>
+                                <p class="feature-desc">所有通过审核的记忆都将被永久保存，直到人类文明的尽头</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">👥</div>
+                                <h4 class="feature-title">社区交流</h4>
+                                <p class="feature-desc">与其他记录者分享你的故事，感受人类文明的温暖与力量</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📸</div>
+                                <h4 class="feature-title">照片记录</h4>
+                                <p class="feature-desc">记录那些震撼人心的瞬间，让历史在图像中永恒</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="memories" class="section">
+                <div class="container">
+                    <h3 class="section-title">记忆库</h3>
+                    <div class="category-filter">
+                        <button class="category-btn active" data-category="all">全部</button>
+                        <button class="category-btn" data-category="general">综合区</button>
+                        <button class="category-btn" data-category="life">生活记录</button>
+                        <button class="category-btn" data-category="history">历史记忆</button>
+                        <button class="category-btn" data-category="culture">文化传承</button>
+                        <button class="category-btn" data-category="technology">科技发展</button>
+                        <button class="category-btn" data-category="art">艺术创作</button>
+                    </div>
+                    <div class="memories-filter">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="recent">最新</button>
+                        <button class="filter-btn" data-filter="popular">热门</button>
+                    </div>
+                    <div class="memories-grid" id="memoriesGrid">
+                    </div>
+                </div>
+            </section>
+
+            <section id="community" class="section">
+                <div class="container">
+                    <h3 class="section-title">社区交流</h3>
+                    <div class="community-content">
+                        <div class="community-sidebar">
+                            <button class="btn btn-primary" id="newPostBtn">发布新话题</button>
+                            <div class="topic-list">
+                                <h4>热门话题</h4>
+                                <ul id="hotTopics">
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="community-main">
+                            <div class="posts-container" id="postsContainer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="photos" class="section">
+                <div class="container">
+                    <h3 class="section-title">照片墙</h3>
+                    <div class="photos-grid" id="photosGrid">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 人类日记 - 记录人类文明，传承美好记忆</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 class="modal-title">登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone">手机号</label>
+                    <input type="tel" id="loginPhone" name="phone" placeholder="请输入手机号" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginCode">验证码</label>
+                    <div class="code-input">
+                        <input type="text" id="loginCode" name="code" placeholder="请输入验证码" required>
+                        <button type="button" class="btn btn-code" id="getLoginCode">获取验证码</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">登录</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 class="modal-title">注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerPhone">手机号</label>
+                    <input type="tel" id="registerPhone" name="phone" placeholder="请输入手机号" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerCode">验证码</label>
+                    <div class="code-input">
+                        <input type="text" id="registerCode" name="code" placeholder="请输入验证码" required>
+                        <button type="button" class="btn btn-code" id="getRegisterCode">获取验证码</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerNickname">昵称</label>
+                    <input type="text" id="registerNickname" name="nickname" placeholder="请输入昵称" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="recordModal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2 class="modal-title">记录美好记忆</h2>
+            <form id="recordForm">
+                <div class="form-group">
+                    <label for="memoryTitle">标题</label>
+                    <input type="text" id="memoryTitle" name="title" placeholder="给这段记忆起个标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="memoryContent">记忆内容</label>
+                    <textarea id="memoryContent" name="content" rows="10" placeholder="记录下这段美好的记忆..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="memoryTags">标签</label>
+                    <input type="text" id="memoryTags" name="tags" placeholder="用逗号分隔多个标签">
+                </div>
+                <div class="form-group">
+                    <label for="memoryPhoto">上传照片（可选）</label>
+                    <input type="file" id="memoryPhoto" name="photo" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="memoryVideo">上传视频（可选）</label>
+                    <input type="file" id="memoryVideo" name="video" accept="video/*">
+                </div>
+                <div class="form-group">
+                    <label for="memoryVisibility">可见性设置</label>
+                    <select id="memoryVisibility" name="visibility" required>
+                        <option value="public">公开 - 通过AI审核后将在社区展示</option>
+                        <option value="private">私密 - 仅自己可见</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="memoryCategory">选择分区</label>
+                    <select id="memoryCategory" name="category">
+                        <option value="general">综合区</option>
+                        <option value="life">生活记录</option>
+                        <option value="history">历史记忆</option>
+                        <option value="culture">文化传承</option>
+                        <option value="technology">科技发展</option>
+                        <option value="art">艺术创作</option>
+                    </select>
+                </div>
+                <div class="ai-status">
+                    <p>AI审核状态：<span id="aiStatus">等待提交</span></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">提交审核</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="postModal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2 class="modal-title">发布新话题</h2>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="postTitle">标题</label>
+                    <input type="text" id="postTitle" name="title" placeholder="话题标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="postContent">内容</label>
+                    <textarea id="postContent" name="content" rows="8" placeholder="分享你的想法..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">发布</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
